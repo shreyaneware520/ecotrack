@@ -1,0 +1,76 @@
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+}
+
+.timeline-step {
+  display: flex;
+  min-height: 60px;
+}
+
+.step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 1rem;
+  width: 24px;
+}
+
+.step-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: all 0.3s;
+}
+
+.step-dot svg {
+  width: 12px;
+  height: 12px;
+  color: white;
+}
+
+.step-line {
+  flex: 1;
+  width: 2px;
+  background-color: var(--border-color);
+  margin: 4px 0;
+  transition: background-color 0.3s;
+}
+
+.step-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-light);
+  padding-top: 2px;
+}
+
+/* Completed State */
+.timeline-step.completed .step-dot {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+.timeline-step.completed .step-line {
+  background-color: var(--primary-color);
+}
+.timeline-step.completed .step-title {
+  color: var(--text-dark);
+}
+
+/* Current State */
+.timeline-step.current .step-dot {
+  border-color: var(--primary-color);
+  border-width: 4px;
+  background-color: white;
+  transform: scale(1.2);
+}
+.timeline-step.current .step-title {
+  color: var(--primary-color);
+  font-weight: 600;
+}
